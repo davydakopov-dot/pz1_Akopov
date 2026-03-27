@@ -1,0 +1,19 @@
+def add_student(students: list, name: str, grades: list[int]) -> None:
+    students.append({"name": name, "grades": grades})
+
+
+def show_students(students: list) -> None:
+    if not students:
+        print("Список студентів порожній.")
+        return
+
+    print("\nСписок студентів:")
+    for i, student in enumerate(students, start=1):
+        print(f"{i}. {student['name']} - оцінки: {student['grades']}")
+📁 src/utils.py — допоміжні
+def parse_grades(grades_input: str) -> list[int]:
+    try:
+        grades = list(map(int, grades_input.split()))
+        return grades
+    except ValueError:
+        return []
