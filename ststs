@@ -1,0 +1,20 @@
+def calculate_average(student: dict) -> float:
+    grades = student["grades"]
+    if not grades:
+        return 0.0
+    return sum(grades) / len(grades)
+
+
+def sort_students(students: list) -> list:
+    return sorted(students, key=calculate_average, reverse=True)
+
+
+def show_average_scores(students: list) -> None:
+    if not students:
+        print("Немає даних.")
+        return
+
+    print("\nСередній бал:")
+    for student in students:
+        avg = calculate_average(student)
+        print(f"{student['name']} - {avg:.2f}")
